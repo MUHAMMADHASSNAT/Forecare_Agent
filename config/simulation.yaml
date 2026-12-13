@@ -1,0 +1,36 @@
+# ASSUMPTIONS. No public data exists for emergency capacity in these hospitals, so these
+# values are set by us, before any strategy was compared. Change them and re-run.
+city:
+  arrivals_per_day: 400        # 5 hospitals x ~80 per day, the Isfahan average
+  traffic_factor: 1.5          # free-flow road times are multiplied by this
+  ambulance_share: 0.33        # Isfahan: 33.0% arrive by ambulance
+  shared_day_effect: 0.5       # half of day-to-day variation is city-wide, half per hospital
+  day_effect_sd: 0.046         # Isfahan 2017-21, beyond pure chance
+  day_effect_memory: 0.7
+capacity:                      # split between hospitals by reported total beds
+  target_bed_use: 0.78         # average use of emergency beds on a normal day
+  target_icu_use: 0.78
+  ambulances: {pims: 4, polyclinic: 3, cda: 2, shifa: 3, qih: 2}
+patients:
+  grade_share: [0.072, 0.565, 0.240, 0.123]   # Isfahan triage grades 1 (most urgent) to 4
+  mean_stay_hours: [8, 7, 5, 3]               # assumed, Isfahan only records whole days
+  stay_cv: 0.7
+  icu_share: [0.25, 0.04, 0.01, 0.0]          # assumed
+  icu_mean_stay_hours: 48
+ambulance:
+  dispatch_minutes: 2
+  scene_minutes: 12
+  handover_minutes: 10
+rescue:
+  wait_before_transfer_minutes: 60  # same for every strategy: after this wait, move the patient
+                                    # to the nearest hospital that has a free bed
+timing:
+  warmup_days: 10
+  evaluation_days: 3
+  decision_minutes: 30         # how often the planning agents run
+  forecast_hours: 3            # how often the forecast is refreshed
+scenarios:
+  normal: {}
+  peak: {multiplier: 1.2, ramp_days: 7}       # demand climbs 20% in the week before
+  mass_casualty: {patients: 80, spread_minutes: 60, start_hour: 18, ambulance_share: 0.6,
+                  grade_share: [0.25, 0.45, 0.20, 0.10]}

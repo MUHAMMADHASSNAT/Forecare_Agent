@@ -1,0 +1,6 @@
+,Isfahan,Iowa
+"hourly, 24 h earlier",0.37,0.4
+"hourly, 168 h earlier",0.37,0.4
+"daily, 1 day earlier",0.72,0.51
+"daily, 7 days earlier",0.67,0.53
+variance / mean,1.21,1.07

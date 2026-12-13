@@ -1,0 +1,11 @@
+,Isfahan,Iowa
+first day,2017-03-21,2014-01-01
+last day,2022-03-20,2017-12-30
+days,1826,1460
+missing days,55,48
+arrivals,143346,142001
+mean per day,79.7,100.6
+std per day,18.0,15.9
+max per day,132,153
+mean per hour,3.32,4.19
+hours with 0 arrivals %,10.2,5.7

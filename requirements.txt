@@ -1,0 +1,25 @@
+# Everything needed to reproduce the project (Python 3.12). CPU-only PyTorch is enough.
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi==0.165.2
+hijridate==2.6.0
+holidays==0.110
+httpx==0.29.0
+ipykernel==7.4.0
+langgraph==1.2.25
+matplotlib==3.11.2
+nbconvert==7.17.2
+networkx==3.7
+numpy==2.5.5
+openpyxl==3.1.5
+osmnx==2.2.0
+pandas==3.1.2
+pyarrow==26.0.1
+pytest==9.2.0
+PyYAML==6.0.4
+requests==2.34.2
+scikit-learn==1.9.1
+simpy==4.1.2
+statsmodels==0.15.0
+torch==2.15.0
+uvicorn==0.56.0
+xgboost==3.4.1

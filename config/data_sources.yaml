@@ -1,0 +1,52 @@
+# Every external dataset, where it goes, and how it is obtained.
+# method: manual -> the host refuses scripted downloads (checked 2026-12-08), use a browser
+# method: http   -> downloaded automatically and checked against the MD5
+# method: osm    -> fetched automatically by src/data/travel_times.py
+sources:
+  isfahan:
+    title: "ED admissions at a large teaching hospital in Iran (Data in Brief 2024)"
+    page: https://data.mendeley.com/datasets/vhzyyktrz5/1
+    doi: 10.17632/vhzyyktrz5.1
+    licence: CC BY 4.0
+    method: manual
+    blocked_by: "Cloudflare error 1010 for scripts"
+    folder: data/raw/isfahan
+    patterns: ["*.csv", "*.xlsx", "*.zip", "*.sql", "*.rar"]
+    click: "Click 'Download All', then save the zip (not unzipped) as isfahan_ed.zip."
+  iowa:
+    title: "Hourly ED arrivals, Iowa (Choudhury & Urena)"
+    page: https://datadryad.org/dataset/doi:10.5061/dryad.q57d4g4
+    doi: 10.5061/dryad.q57d4g4
+    licence: see dataset page
+    method: http  # Dryad refuses scripts; Zenodo hosts the same deposit under the same DOI
+    file_url: https://zenodo.org/api/records/5021567/files/Supplementary%20file%201.xlsx/content
+    filename: Supplementary file 1.xlsx
+    folder: data/raw/iowa
+    patterns: ["*.xlsx", "*.zip"]
+    md5: {"Supplementary file 1.xlsx": f783d548188bc35ae441d0c9aa878644}
+  california:
+    title: "Hospital Emergency Department - Encounters by Facility"
+    page: https://data.ca.gov/dataset/hospital-emergency-department-encounters-by-facility
+    file_url: https://data.chhs.ca.gov/dataset/5b5ec987-692c-4b63-a6cb-ef97db518ee7/resource/eb592e95-d6bd-4ec7-9493-840978188c88/download/encounters-by-facility_2012-2025_20260902.csv
+    licence: Creative Commons Attribution
+    method: manual
+    blocked_by: "Cloudflare blocks scripts, and the browser too from our network"
+    folder: data/raw/california
+    patterns: ["*.csv"]
+    click: "Open the file link; the CSV downloads by itself."
+  nhs:
+    title: "NHS England A&E attendances and emergency admissions (monthly)"
+    page: https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/
+    licence: Open Government Licence (confirm on page)
+    method: manual
+    blocked_by: "AWS WAF browser challenge"
+    folder: data/raw/nhs
+    patterns: ["*.csv"]
+    click: "Open a financial year, then download each 'Monthly A&E ... (CSV)' file."
+  osm:
+    title: "OpenStreetMap drivable roads around Islamabad"
+    page: https://www.openstreetmap.org
+    licence: ODbL 1.0
+    method: osm
+    folder: data/raw/osm
+    patterns: ["*.graphml"]

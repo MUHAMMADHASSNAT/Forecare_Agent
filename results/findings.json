@@ -1,0 +1,15 @@
+{
+  "summary": "Coordination between hospitals helped a lot; adding forecasts helped only a little. Every number below comes from data the models never saw or from simulation runs not used for tuning.",
+  "rq1": "XGBoost was the best model on validation data for both hospitals and is the one the agents use. On the test months its daily totals were off by 6.8 patients a day in Isfahan (9.6%) and 9.2 in Iowa (8.0%). The other learned models were close: on Isfahan's test months the LSTM was slightly better (6.7). Against the simple 28-day average, XGBoost reduced the daily error by 0.6 patients a day in Isfahan and 1.1 in Iowa, a clear but modest gain. SARIMA was no better than that average. Seasonal naive was the worst model. The LSTM and TFT ranges held the true value 72% of the time on Isfahan instead of the intended 80%.",
+  "rq2": "Agents that share information between hospitals (B and C) clearly beat sending each ambulance to the nearest hospital (A). Average waiting fell by 37% on normal days, 11% at a seasonal peak and 27% after a mass-casualty incident, and transfers fell by about half at the peak and after the incident. After the incident, the most urgent patients waited half as long. The price: ambulance trips took 1 to 3 minutes longer, and after the incident new callers waited about 6 minutes longer for an ambulance. Adding forecasts (C instead of B) gave no clear change in waiting time in any scenario. It reduced overflow events by 5 to 7%, but added 7 to 8% more transfers on normal days and after the incident.",
+  "rq3": "The agents were not sensitive to forecast quality. Even random errors of about 75-80% in daily totals raised the average wait by less than 2 minutes, but made transfers 28 to 45% more frequent, as agents reacted to false alarms. Forecasts that were too low raised overflow events by 6 to 11%; forecasts that were too high lowered them by 8 to 19%. Perfect knowledge of expected demand cut overflow events by 5% compared with our model, at the seasonal peak only. Planning slightly above the forecast therefore seems safer than planning on it exactly.",
+  "limits": [
+    "No emergency data from Pakistan is public. Forecasts were trained and tested on one hospital in Iran and one in the USA.",
+    "Emergency beds, ICU places, ambulances, treatment times and ICU needs are our assumptions, not hospital figures.",
+    "Patients in the simulation follow demand patterns learned from Isfahan, not real Islamabad demand.",
+    "Each hospital's share of ambulance calls matches its size, which favours the nearest-hospital strategy.",
+    "The forecast-aware agents use forecasts in simple ways, and tuning chose a 1-hour look-ahead. Other designs may gain more from forecasts.",
+    "Driving times ignore traffic, apart from a fixed factor of 1.5.",
+    "Results come from simulation, not from a hospital."
+  ]
+}

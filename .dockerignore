@@ -1,0 +1,5 @@
+.venv
+.git
+dashboard
+data/raw
+results

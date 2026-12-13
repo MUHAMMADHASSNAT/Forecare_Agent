@@ -1,0 +1,41 @@
+# Five real Islamabad hospitals. Locations: OpenStreetMap (osm = element id).
+# reported_total_beds is the WHOLE hospital, from public sources of mixed age.
+# It is NOT emergency capacity. No public ED, ICU or ambulance counts were found,
+# so those will be set as clearly labelled assumptions in Phase 3.
+bbox: {south: 33.58, north: 33.78, west: 72.92, east: 73.18}
+hospitals:
+  - id: pims
+    name: Pakistan Institute of Medical Sciences (PIMS)
+    lat: 33.70221
+    lon: 73.05264
+    osm: way/22328601
+    reported_total_beds: 1168
+    beds_source: "2015 figure, https://tribune.com.pk/story/1067877"
+  - id: polyclinic
+    name: Federal Government Polyclinic
+    lat: 33.7211
+    lon: 73.08281
+    osm: node/253018400
+    reported_total_beds: 545
+    beds_source: "2016, https://tribune.com.pk/story/1067877"
+  - id: cda
+    name: Capital Hospital (CDA)
+    lat: 33.71663
+    lon: 73.08
+    osm: way/23635809
+    reported_total_beds: 280
+    beds_source: "2016, https://tribune.com.pk/story/1067877"
+  - id: shifa
+    name: Shifa International Hospital
+    lat: 33.67592
+    lon: 73.0668
+    osm: way/23040333
+    reported_total_beds: 550
+    beds_source: "approximate ('over 550'), search excerpt of Wikipedia 'Shifa International Hospital (Islamabad)'; verify"
+  - id: qih
+    name: Quaid-e-Azam International Hospital
+    lat: 33.62508
+    lon: 72.97303
+    osm: way/235084098
+    reported_total_beds: 400
+    beds_source: "undated, https://www.qih.com.pk/about-us"

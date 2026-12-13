@@ -1,0 +1,15 @@
+# Chosen by `python -m src.evaluation.experiments tune` on development seeds.
+B:
+  look_ahead: 4
+  move_limit: 1
+  reserve_share: 0.0
+  reserve_trigger: 0.95
+  risk: 0.0
+  wait_weight: 2.0
+C:
+  look_ahead: 1
+  move_limit: 1
+  reserve_share: 0.0
+  reserve_trigger: 0.95
+  risk: 0.0
+  wait_weight: 1.0

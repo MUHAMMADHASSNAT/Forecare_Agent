@@ -1,0 +1,12 @@
+# Small set for the hosted API: no PyTorch, XGBoost or OSMnx needed.
+fastapi==0.165.2
+hijridate==2.6.0
+holidays==0.110
+httpx==0.29.0
+langgraph==1.2.25
+networkx==3.7
+numpy==2.5.5
+pandas==3.1.2
+PyYAML==6.0.4
+simpy==4.1.2
+uvicorn==0.56.0

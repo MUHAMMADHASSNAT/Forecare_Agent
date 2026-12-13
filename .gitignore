@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+node_modules/
+dist/
+# Raw data is re-downloadable (see data/README.md); keep only the folders.
+data/raw/**
+!data/raw/**/
+!data/raw/**/.gitkeep
+cache/
+data/*.db
+*.log
