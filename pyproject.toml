@@ -1,0 +1,21 @@
+# Used by Vercel to deploy the API (api/main.py). Same packages as requirements-api.txt.
+# For the full research setup use requirements.txt instead.
+[project]
+name = "forecare-agents-api"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.165.2",
+    "hijridate==2.6.0",
+    "holidays==0.110",
+    "httpx==0.29.0",
+    "langgraph==1.2.25",
+    "networkx==3.7",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "PyYAML==6.0.4",
+    "simpy==4.1.2",
+]
+
+[tool.vercel]
+entrypoint = "api.main:app"
